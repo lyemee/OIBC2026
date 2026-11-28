@@ -1,0 +1,93 @@
+{
+ "sites": {
+  "n": 253,
+  "cap_total": 42655.4,
+  "cap_min": 14.4,
+  "cap_q25": 85.15,
+  "cap_median": 99.425,
+  "cap_mean": 168.6,
+  "cap_q75": 99.96,
+  "cap_max": 1387.54,
+  "n_le_100kw": 203,
+  "n_gt_900kw": 10,
+  "cap_share_gt_900kw_%": 24.7,
+  "wa_stations": 61,
+  "wb_stations": 73,
+  "wa_dist_median_km": 6.9,
+  "wb_dist_median_km": 5.0,
+  "wa_dist_max_km": 15.5,
+  "wb_dist_max_km": 13.0,
+  "max_sites_per_wa_station": 20,
+  "max_sites_per_wb_station": 18,
+  "ref_group_A": {
+   "n": 134,
+   "cap": 20465.7
+  },
+  "ref_group_B": {
+   "n": 119,
+   "cap": 22189.7
+  }
+ },
+ "generation": {
+  "rows": 4392566,
+  "from": "2021-01-19 13:00:00+09:00",
+  "to": "2025-06-01 00:00:00+09:00",
+  "sites_first_seen_by_year": {
+   "2021": 31,
+   "2022": 49,
+   "2023": 68,
+   "2024": 105
+  },
+  "rows_per_site_min": 3802,
+  "rows_per_site_median": 14202,
+  "total_GWh": 94.4
+ },
+ "validation_year": {
+  "rows": 2170645,
+  "hours": 8760,
+  "hours_all_253": 3802,
+  "hours_ge_250": 7359,
+  "actual_GWh_observed": 56.4
+ },
+ "sites_reporting_by_month": {
+  "2021-01": 1,
+  "2021-07": 27,
+  "2022-01": 39,
+  "2022-07": 57,
+  "2023-01": 88,
+  "2023-07": 113,
+  "2024-01": 159,
+  "2024-07": 250,
+  "2025-01": 253
+ },
+ "capacity_factor": {
+  "annual_mean_%": 16.0,
+  "13h_mean_%": 54.9,
+  "13h_p90_%": 82.2
+ },
+ "smp_train": {
+  "rows": 38688,
+  "mean": 141.4,
+  "median": 134.8,
+  "min": 0.0,
+  "max": 359.5,
+  "zero_hours": 17,
+  "k3_hour_share_%": 20.8
+ },
+ "smp_test": {
+  "rows": 8760,
+  "mean": 108.0,
+  "median": 112.1,
+  "min": 0.0,
+  "max": 193.75,
+  "zero_hours": 18
+ },
+ "file_rows": {
+  "train/forecast_wa": 4710356,
+  "train/forecast_wb": 5621996,
+  "train/observed_wa": 2359974,
+  "train/observed_wb": 2824223,
+  "test/forecast_wa": 1068456,
+  "test/forecast_wb": 1278960
+ }
+}
