@@ -105,7 +105,7 @@ footer { color: var(--muted); font-size: .82rem; }
     <div class="done"><b>2단계 · 완료</b>예측 개선</div>
     <div class="done"><b>3단계 · 완료</b>팀 단위 보정</div>
     <div class="done"><b>4단계 · 완료</b>팀 나누기 최적화</div>
-    <div class="now"><b>5단계 · 다음</b>분석·발표</div>
+    <div class="now"><b>5단계 · 진행 중</b>제출·그림 완료, 발표 자료 남음</div>
   </div>
 </header>
 
@@ -273,6 +273,45 @@ footer { color: var(--muted); font-size: .82rem; }
   <div class="log">
 
     <!--NEXT-->
+
+    <article class="entry">
+      <header><h3>5단계 · 최종 제출 파일과 발표용 그림</h3><span class="pill now">진행 중 · 11/28</span></header>
+      <dl class="kv">
+        <dt>한 일 ①</dt>
+        <dd><b>최종 제출 파일</b>을 만들었습니다. 최종 방법(J)을 모의고사 1년까지 <b>포함한</b> 2021-01 ~ 2025-05 전체 데이터로 다시 학습하고(약 219만 행), 대회 평가 구간(2025-06 ~ 2026-05)을 예측했습니다. 팀 배정은 4c단계 최종 구성을 씁니다.</dd>
+        <dt>왜 다시 학습하나</dt>
+        <dd>모의고사 기간은 방법을 고르는 데 쓰느라 공부에서 빼 두었습니다. 방법을 다 정한 뒤에는 이 1년도 공부 자료로 써야 합니다. 특히 2024년에 새로 들어온 발전소 약 80곳의 기록이 크게 늘어납니다. 점수를 보고 고르는 게 아니라서 엿보기 문제도 없습니다.</dd>
+        <dt>검사</dt>
+        <dd>
+          <ul>
+            <li><b>형식 검사 통과</b>: <code>composition.csv</code> 254줄(253곳 전부), <code>forecast.csv</code> 17,521줄(팀마다 8,760시간), 음수·빈칸 없음, 시각에 +09:00 표기, 팀 용량 G1 20,003.5kW / G2 22,651.9kW (둘 다 20,000kW 이상).</li>
+            <li><b>상식 검사</b>: 예측 1년 합계 60.7GWh, 작년 실적 합계 56.4GWh입니다. 작년은 2024년 여름까지 기록이 빠진 발전소가 많아서 작게 나오는 게 맞습니다. 달마다 크기도 비슷합니다.</li>
+            <li>평가 구간 예보의 빈 칸 264개는 다른 라운드 예보로 채워져서 남은 결측이 없습니다.</li>
+            <li>이 구간은 정답이 공개되지 않아 <b>채점은 할 수 없습니다.</b></li>
+          </ul>
+        </dd>
+        <dt>한 일 ②</dt>
+        <dd><b>발표용 그림 4장</b>을 만들었습니다 (<code>figures/</code>).</dd>
+        <dt>그림</dt>
+        <dd>
+          <div style="display:grid;gap:1.25rem">
+            <figure style="margin:0"><img src="figures/fig1_stages.png" alt="단계별 페널티 W 막대그래프. 기준선 22.46억에서 최종 19.01억으로 15.3% 감소"><figcaption class="lead">단계별 W. 예측 개선이 대부분을 줄였고, 팀 나누기가 마지막을 줄였습니다.</figcaption></figure>
+            <figure style="margin:0"><img src="figures/fig2_composition.png" alt="무작위 팀 배정 200개의 W 분포와 방법별 W. 최종 방법 19.01억이 가장 왼쪽"><figcaption class="lead">팀 나누기 비교. 대회 참조 배정(19.38억)은 무작위 대부분보다 나쁘고, 최종 방법(19.01억)은 무작위 200개를 모두 이깁니다.</figcaption></figure>
+            <figure style="margin:0"><img src="figures/fig3_aggregation.png" alt="묶은 발전소 수가 1개에서 253개로 늘 때 오차율이 20.8%에서 11.3%로 줄어드는 선그래프"><figcaption class="lead">묶음 효과. 발전소 1곳은 오차율 20.8%, 20곳을 묶으면 13.2%, 253곳 전부를 묶으면 11.3%입니다. 50곳 이후로는 거의 줄지 않습니다.</figcaption></figure>
+            <figure style="margin:0"><img src="figures/fig4_example_days.png" alt="잘 맞힌 날 2025-02-22 오차율 0.9%와 어려웠던 날 2025-05-05 오차율 51.9%의 G1 실제·예측 발전량"><figcaption class="lead">예측 예시. 맑은 날은 거의 완벽하지만, 오후에 갑자기 구름이 낀 날은 전날 예보가 이를 놓쳐 크게 틀립니다.</figcaption></figure>
+          </div>
+        </dd>
+        <dt>알게 된 것</dt>
+        <dd>
+          <ul>
+            <li><b>묶음 효과는 처음 20곳까지 크고 그 뒤로는 작습니다.</b> 그래서 250곳을 두 팀(약 125곳씩)으로 나누면 어떻게 나눠도 팀 안에서 이미 오차가 많이 상쇄되고, 팀 나누기의 효과가 1~2%에 그칩니다. 4단계 결과와 같은 이야기입니다.</li>
+            <li><b>남은 오차는 대부분 예보 자체가 틀린 날에서 나옵니다.</b> 그림 4의 어려웠던 날처럼 전날 예보에 없던 구름은 어떤 모델로도 맞히기 어렵습니다.</li>
+          </ul>
+        </dd>
+        <dt>남은 일</dt>
+        <dd>발표 자료와 보고서 정리.</dd>
+      </dl>
+    </article>
 
     <article class="entry">
       <header><h3>2c단계 · 예측 개선 3라운드</h3><span class="pill">완료 · 11/28</span></header>

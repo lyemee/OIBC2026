@@ -14,6 +14,8 @@ handover 2/
     ├── step2c_forecast_round3.py
     ├── step3_group_calibration.py
     ├── step4_composition.py
+    ├── step5_submission.py   # 최종 제출 파일 → submission/
+    ├── step5_figures.py      # 발표용 그림 → figures/
     ├── docs/index.html       # 진행 기록 페이지
     └── outputs/              # 점수 요약 csv
 ```
@@ -28,7 +30,9 @@ python step4_composition.py           # 팀 나누기 최적화
 python step2b_forecast_more.py        # 예측 추가 개선 (데이터, 앞뒤 시간 예보, 설정)
 python step4_composition.py --pred step2b_val_pred_sites.parquet --tag step4b
 python step2c_forecast_round3.py      # 예측 3라운드 (시간 창, 발전소 성능 점수, 평균)
-python step4_composition.py --pred step2c_val_pred_sites.parquet --tag step4c   # 최종
+python step4_composition.py --pred step2c_val_pred_sites.parquet --tag step4c   # 최종 구성
+python step5_submission.py            # 대회 평가 구간 제출 파일
+python step5_figures.py               # 발표용 그림
 ```
 
 ## 검증 설계
