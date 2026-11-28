@@ -249,18 +249,22 @@ footer { color: var(--muted); font-size: .82rem; }
   <p class="lead">모의고사(2024-06 ~ 2025-05)에서 잰 결과입니다. 막대는 <b>기준선보다 W를 몇 % 줄였는지</b>를 나타내고, 길수록 좋습니다. 오른쪽 숫자는 W입니다. 1~3단계는 대회가 준 참조 배정으로 팀을 고정했고, 4단계에서 팀 나누기를 바꿨습니다.</p>
   <div class="bars" id="bars">
     <div class="bar"><span>A. 기준선</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">22.46억</span></div>
-    <div class="bar"><span>B. 두 예보 한 모델</span><div class="track"><div class="fill" style="width:29%"></div></div><span class="v">21.67억 −3.5%</span></div>
-    <div class="bar"><span>C. + L1 손실</span><div class="track"><div class="fill" style="width:36%"></div></div><span class="v">21.50억 −4.3%</span></div>
-    <div class="bar"><span>D. + 벌금 가중치</span><div class="track"><div class="fill" style="width:48%"></div></div><span class="v">21.16억 −5.8%</span></div>
-    <div class="bar"><span>E. + 발전소 ID</span><div class="track"><div class="fill" style="width:37%"></div></div><span class="v">21.47억 −4.4%</span></div>
-    <div class="bar"><span>D + 팀 보정 (3단계)</span><div class="track"><div class="fill" style="width:36%"></div></div><span class="v">21.49억 −4.3%</span></div>
-    <div class="bar"><span>D + 팀 나누기 (4단계)</span><div class="track"><div class="fill" style="width:59%"></div></div><span class="v">20.87억 −7.0%</span></div>
-    <div class="bar"><span>F. D + 데이터 늘리기</span><div class="track"><div class="fill" style="width:53%"></div></div><span class="v">21.03억 −6.4%</span></div>
-    <div class="bar"><span>G. + 앞뒤 시간 예보</span><div class="track"><div class="fill" style="width:87%"></div></div><span class="v">20.12억 −10.4%</span></div>
-    <div class="bar"><span>H. + 설정 조정</span><div class="track"><div class="fill" style="width:77%"></div></div><span class="v">20.39억 −9.2%</span></div>
-    <div class="bar best"><span>G + 팀 나누기 (최종)</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="v">19.86억 −11.6%</span></div>
+    <div class="bar"><span>B. 두 예보 한 모델</span><div class="track"><div class="fill" style="width:22%"></div></div><span class="v">21.67억 −3.5%</span></div>
+    <div class="bar"><span>C. + L1 손실</span><div class="track"><div class="fill" style="width:27%"></div></div><span class="v">21.50억 −4.3%</span></div>
+    <div class="bar"><span>D. + 벌금 가중치</span><div class="track"><div class="fill" style="width:36%"></div></div><span class="v">21.16억 −5.8%</span></div>
+    <div class="bar"><span>E. + 발전소 ID</span><div class="track"><div class="fill" style="width:27%"></div></div><span class="v">21.47억 −4.4%</span></div>
+    <div class="bar"><span>D + 팀 보정 (3단계)</span><div class="track"><div class="fill" style="width:27%"></div></div><span class="v">21.49억 −4.3%</span></div>
+    <div class="bar"><span>D + 팀 나누기 (4단계)</span><div class="track"><div class="fill" style="width:44%"></div></div><span class="v">20.87억 −7.0%</span></div>
+    <div class="bar"><span>F. D + 데이터 늘리기</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="v">21.03억 −6.4%</span></div>
+    <div class="bar"><span>G. + 앞뒤 시간 예보</span><div class="track"><div class="fill" style="width:65%"></div></div><span class="v">20.12억 −10.4%</span></div>
+    <div class="bar"><span>H. + 설정 조정</span><div class="track"><div class="fill" style="width:58%"></div></div><span class="v">20.39억 −9.2%</span></div>
+    <div class="bar"><span>G + 팀 나누기</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="v">19.86억 −11.6%</span></div>
+    <div class="bar"><span>I. + 시간 창 넓히기</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="v">19.86억 −11.6%</span></div>
+    <div class="bar"><span>J. + 발전소 성능 점수</span><div class="track"><div class="fill" style="width:86%"></div></div><span class="v">19.38억 −13.7%</span></div>
+    <div class="bar"><span>K. + 여러 모델 평균</span><div class="track"><div class="fill" style="width:87%"></div></div><span class="v">19.32억 −14.0%</span></div>
+    <div class="bar best"><span>J + 팀 나누기 (최종)</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="v">19.01억 −15.3%</span></div>
   </div>
-  <p class="lead">막대 눈금: 끝까지 채우면 −12%.</p>
+  <p class="lead">막대 눈금: 끝까지 채우면 −16%. K는 1년 점수는 J보다 좋지만 고르기용 홀수 달에서 나빠서 쓰지 않았습니다.</p>
 </section>
 
 <!-- ═══════════════ 진행 기록 ═══════════════ -->
@@ -269,6 +273,51 @@ footer { color: var(--muted); font-size: .82rem; }
   <div class="log">
 
     <!--NEXT-->
+
+    <article class="entry">
+      <header><h3>2c단계 · 예측 개선 3라운드</h3><span class="pill">완료 · 11/28</span></header>
+      <dl class="kv">
+        <dt>한 일</dt>
+        <dd>2b단계 최고(G)에서 출발해 아이디어 세 개를 하나씩 더했습니다. 모의고사를 너무 많이 보지 않도록 규칙을 정했습니다. <b>남길지 버릴지는 홀수 달 점수로만 정하고, 최종 점수는 짝수 달로 보고합니다.</b> 현재 최고 결과 파일은 덮어쓰지 않고 새 이름으로 저장했습니다.</dd>
+        <dt>바꾼 것</dt>
+        <dd>
+          <ol>
+            <li><b>I. 앞뒤 시간 창 넓히기</b>: ±1시간에서 ±2시간(구름은 ±3시간)으로 넓혔습니다. 7시간 동안 구름 예보가 얼마나 들쭉날쭉한지(표준편차)와 시정·운고·습도 변수도 추가했습니다. 특징 51개입니다.</li>
+            <li><b>J. 발전소 성능 점수</b>: 학습 기간 기록만으로 발전소마다 숫자 두 개를 계산해 넣었습니다. ① 맑은 날 낮 12~14시에 설비용량의 몇 %를 내는지(체력), ② 오전 발전량 ÷ 오후 발전량(패널이 동쪽인지 서쪽인지). 2단계에서 발전소 번호를 그대로 넣었다가 실패한 것을, 일반화되는 숫자로 바꾼 것입니다.</li>
+            <li><b>K. 여러 모델 평균</b>: 씨앗만 다른 모델 3개의 예측을 평균했습니다.</li>
+          </ol>
+        </dd>
+        <dt>바꾼 코드</dt>
+        <dd><code>step2c_forecast_round3.py</code>를 새로 만들었습니다. 넓은 시간 창은 <code>window_features</code>, 성능 점수는 <code>site_scores</code> 함수에서 만듭니다. 운고는 기준선이 읽지 않던 변수라 따로 읽어서 붙였습니다.</dd>
+        <dt>결과</dt>
+        <dd>
+          <div class="tbl"><table>
+            <tr><th>방법 (참조 배정 기준)</th><th class="n">홀수 달 (고르기용)</th><th class="n">짝수 달 (보고용)</th><th class="n">1년</th><th>결정</th></tr>
+            <tr><td>G. 출발점</td><td class="n">10.72억</td><td class="n">9.40억</td><td class="n">20.12억</td><td>—</td></tr>
+            <tr><td>I. + 시간 창 넓히기</td><td class="n">10.66억</td><td class="n">9.20억</td><td class="n">19.86억</td><td>남김</td></tr>
+            <tr class="best"><td>J. + 발전소 성능 점수</td><td class="n">10.34억</td><td class="n">9.05억</td><td class="n">19.38억</td><td>남김 (최종)</td></tr>
+            <tr><td>K. + 여러 모델 평균</td><td class="n">10.36억</td><td class="n">8.97억</td><td class="n">19.32억</td><td>버림</td></tr>
+          </table></div>
+          <p>J의 예측으로 팀을 다시 나눴습니다.</p>
+          <div class="tbl"><table>
+            <tr><th>기준</th><th class="n">기준선</th><th class="n">이전 최고 (G + 팀)</th><th class="n">최종 (J + 팀)</th></tr>
+            <tr><td>짝수 달만 (이번 라운드에서 한 번도 고르는 데 안 쓴 달)</td><td class="n">10.55억</td><td class="n">9.27억 (−12.1%)</td><td class="n"><b>8.86억 (−16.1%)</b></td></tr>
+            <tr><td>1년 (홀짝 교차 검증)</td><td class="n">22.46억</td><td class="n">19.86억 (−11.6%)</td><td class="n"><b>19.01억 (−15.3%)</b></td></tr>
+          </table></div>
+        </dd>
+        <dt>알게 된 것</dt>
+        <dd>
+          <ul>
+            <li><b>발전소 성능 점수가 이번 라운드에서 가장 큰 효과</b>를 냈습니다 (1년 기준 −2.1%p). 발전소 번호를 그대로 넣으면 처음 보는 발전소에서 망가지지만, "맑은 날 얼마나 내나", "오전형인가 오후형인가"처럼 의미 있는 숫자로 바꿔 주면 새 발전소에도 통합니다.</li>
+            <li><b>시간 창을 더 넓히는 건 효과가 작았습니다</b> (−1.2%p). ±1시간에서 이미 대부분의 효과를 얻었습니다.</li>
+            <li><b>K는 규칙대로 버렸습니다.</b> 짝수 달과 1년 점수로는 J보다 조금 좋았지만, 고르기용인 홀수 달에서 0.02억 나빴습니다. 점수를 보고 규칙을 바꾸면 엿보기가 되므로 정한 규칙을 따랐습니다. 차이가 아주 작아서 어느 쪽을 써도 결과는 비슷합니다.</li>
+            <li>팀 나누기 결론은 이번에도 같았습니다. 담금질이 가장 좋고(참조 대비 −1.9%, 무작위 200개 모두 이김), 논문 방법만 쓰면 참조 배정보다도 나쁩니다.</li>
+          </ul>
+        </dd>
+        <dt>최종 상태</dt>
+        <dd>최종 예측은 J, 최종 팀 배정은 <code>outputs/step4c_composition.csv</code>입니다 (G1 122곳 20,003kW / G2 131곳 22,652kW). G1이 20,000kW 제한에 아주 가깝지만 설비용량은 바뀌지 않는 값이라 규칙 위반 위험은 없습니다.</dd>
+      </dl>
+    </article>
 
     <article class="entry">
       <header><h3>2b단계 · 예측 한 번 더 개선하고 팀 다시 나누기</h3><span class="pill">완료 · 11/28</span></header>
