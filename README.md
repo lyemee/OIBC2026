@@ -11,6 +11,7 @@ handover 2/
     ├── step1_baseline_validation.py
     ├── step2_forecast_improve.py
     ├── step3_group_calibration.py
+    ├── step4_composition.py
     ├── docs/index.html       # 진행 기록 페이지
     └── outputs/              # 점수 요약 csv
 ```
@@ -21,6 +22,7 @@ pip install pandas numpy pyarrow lightgbm
 python step1_baseline_validation.py   # 기준선 검증 W
 python step2_forecast_improve.py      # 예측 개선 Ablation
 python step3_group_calibration.py     # 팀 단위 보정 (효과 없음)
+python step4_composition.py           # 팀 나누기 최적화
 ```
 
 ## 검증 설계

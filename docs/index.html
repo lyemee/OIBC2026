@@ -104,8 +104,8 @@ footer { color: var(--muted); font-size: .82rem; }
     <div class="done"><b>1단계 · 완료</b>기준선 채점</div>
     <div class="done"><b>2단계 · 완료</b>예측 개선</div>
     <div class="done"><b>3단계 · 완료</b>팀 단위 보정</div>
-    <div class="now"><b>4단계 · 다음</b>팀 나누기 최적화</div>
-    <div><b>5단계</b>분석·발표</div>
+    <div class="done"><b>4단계 · 완료</b>팀 나누기 최적화</div>
+    <div class="now"><b>5단계 · 다음</b>분석·발표</div>
   </div>
 </header>
 
@@ -246,16 +246,17 @@ footer { color: var(--muted); font-size: .82rem; }
 <!-- ═══════════════ 점수판 ═══════════════ -->
 <section id="score">
   <h2>점수판</h2>
-  <p class="lead">모의고사(2024-06 ~ 2025-05)에서 잰 결과입니다. 막대는 <b>기준선보다 W를 몇 % 줄였는지</b>를 나타내고, 길수록 좋습니다. 오른쪽 숫자는 W입니다. 팀 구성은 대회가 준 참조 배정으로 고정했습니다.</p>
+  <p class="lead">모의고사(2024-06 ~ 2025-05)에서 잰 결과입니다. 막대는 <b>기준선보다 W를 몇 % 줄였는지</b>를 나타내고, 길수록 좋습니다. 오른쪽 숫자는 W입니다. 1~3단계는 대회가 준 참조 배정으로 팀을 고정했고, 4단계에서 팀 나누기를 바꿨습니다.</p>
   <div class="bars" id="bars">
     <div class="bar"><span>A. 기준선</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">22.46억</span></div>
-    <div class="bar"><span>B. 두 예보 한 모델</span><div class="track"><div class="fill" style="width:58%"></div></div><span class="v">21.67억 −3.5%</span></div>
-    <div class="bar"><span>C. + L1 손실</span><div class="track"><div class="fill" style="width:71%"></div></div><span class="v">21.50억 −4.3%</span></div>
-    <div class="bar best"><span>D. + 벌금 가중치</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="v">21.16억 −5.8%</span></div>
-    <div class="bar"><span>E. + 발전소 ID</span><div class="track"><div class="fill" style="width:73%"></div></div><span class="v">21.47억 −4.4%</span></div>
-    <div class="bar"><span>D + 팀 보정 (3단계)</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="v">21.49억 −4.3%</span></div>
+    <div class="bar"><span>B. 두 예보 한 모델</span><div class="track"><div class="fill" style="width:44%"></div></div><span class="v">21.67억 −3.5%</span></div>
+    <div class="bar"><span>C. + L1 손실</span><div class="track"><div class="fill" style="width:53%"></div></div><span class="v">21.50억 −4.3%</span></div>
+    <div class="bar"><span>D. + 벌금 가중치</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="v">21.16억 −5.8%</span></div>
+    <div class="bar"><span>E. + 발전소 ID</span><div class="track"><div class="fill" style="width:55%"></div></div><span class="v">21.47억 −4.4%</span></div>
+    <div class="bar"><span>D + 팀 보정 (3단계)</span><div class="track"><div class="fill" style="width:54%"></div></div><span class="v">21.49억 −4.3%</span></div>
+    <div class="bar best"><span>D + 팀 나누기 (4단계)</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="v">20.87억 −7.0%</span></div>
   </div>
-  <p class="lead">막대 눈금: 끝까지 채우면 −6%.</p>
+  <p class="lead">막대 눈금: 끝까지 채우면 −8%.</p>
 </section>
 
 <!-- ═══════════════ 진행 기록 ═══════════════ -->
@@ -264,6 +265,61 @@ footer { color: var(--muted); font-size: .82rem; }
   <div class="log">
 
     <!--NEXT-->
+
+    <article class="entry">
+      <header><h3>4단계 · 발전소를 두 팀으로 잘 나누기</h3><span class="pill">완료 · 11/28</span></header>
+      <dl class="kv">
+        <dt>한 일</dt>
+        <dd>예측은 2단계 D로 고정하고, 253개 발전소를 G1과 G2로 <b>나누는 방법만</b> 다섯 가지로 바꿔 가며 W를 비교했습니다. 두 팀 모두 20,000kW 이상이라는 규칙은 항상 지켰습니다.</dd>
+        <dt>왜 필요한가</dt>
+        <dd>두 팀 사이에는 오차가 서로 메워지지 않습니다. 그래서 <b>두 팀이 매 시간 같은 방향으로 틀리도록</b> 나누는 것이 가장 좋습니다. 둘 다 조금 많게 말하거나, 둘 다 조금 적게 말하는 식입니다. 한 팀은 많게, 다른 팀은 적게 틀리면 원래 합치면 상쇄됐을 오차를 둘 다 벌금으로 냅니다.</dd>
+        <dt>엿보기 방지</dt>
+        <dd>모의고사 1년을 <b>홀수 달과 짝수 달</b>로 나눴습니다. 홀수 달 오차로 팀을 정하고 짝수 달로 채점한 뒤, 반대로도 한 번 더 해서 두 점수를 더했습니다. 팀을 정할 때 본 달과 채점한 달이 항상 다릅니다.</dd>
+        <dt>비교한 방법</dt>
+        <dd>
+          <ol>
+            <li><b>참조 배정</b>: 대회가 준 배정. 출발선입니다.</li>
+            <li><b>무작위 배정</b>: 규칙만 지키면서 아무렇게나 200번 나눠 봤습니다. "운으로 나누면 이 정도"라는 기준입니다.</li>
+            <li><b>스펙트럴 (제안서 방법)</b>: 오차가 같이 움직이는 발전소끼리 <b>서로 다른 팀</b>으로 보냅니다. 그러면 두 팀의 오차가 닮아집니다.</li>
+            <li><b>탐욕 배정 (논문 방법)</b>: 강은경 외(2023)처럼 오차가 큰 발전소부터 하나씩, 벌금이 덜 늘어나는 팀에 넣습니다.</li>
+            <li><b>탐욕 + 담금질</b>: 4번 결과에서 출발해 발전소를 옮기거나 맞바꾸기를 8만 번 시도합니다. 좋아지면 받아들이고, 처음에는 나빠져도 가끔 받아들입니다. 쇠를 천천히 식히듯 점점 덜 받아들여서, 근처에서만 최고인 답에 갇히지 않게 합니다.</li>
+          </ol>
+        </dd>
+        <dt>바꾼 코드</dt>
+        <dd><code>step4_composition.py</code>를 새로 만들었습니다. 발전소별 오차를 (시각 × 발전소) 표로 만들어 두면 어떤 팀 나누기든 1초 안에 채점할 수 있습니다. 이 표로 계산한 참조 배정 W가 2단계 결과(21.164억)와 정확히 같아서 채점이 일관됨을 확인했습니다.</dd>
+        <dt>결과</dt>
+        <dd>
+          <div class="tbl"><table>
+            <tr><th>방법</th><th class="n">W (안 본 달로 채점)</th><th class="n">참조 대비</th><th class="n">무작위 200개 중 이긴 비율</th></tr>
+            <tr><td>1. 참조 배정</td><td class="n">21.16억</td><td class="n">—</td><td class="n">7%</td></tr>
+            <tr><td>2. 무작위 배정 (평균)</td><td class="n">21.04억</td><td class="n">−0.6%</td><td class="n">—</td></tr>
+            <tr><td>3. 스펙트럴 (제안서)</td><td class="n">20.93억</td><td class="n">−1.1%</td><td class="n">96.5%</td></tr>
+            <tr><td>4. 탐욕 배정 (논문)</td><td class="n">21.29억</td><td class="n">+0.6%</td><td class="n">0%</td></tr>
+            <tr class="best"><td>5. 탐욕 + 담금질</td><td class="n">20.87억</td><td class="n">−1.4%</td><td class="n">100%</td></tr>
+          </table></div>
+          <p>이론상 최저 W는 <b>20.67억</b>입니다. 두 팀이 매 시간 완벽하게 같은 방향으로 틀리면 253개를 한 팀으로 계산한 것과 같아지는데, 이보다 낮아질 수는 없습니다. 참조 배정에서 이 최저선까지가 팀 나누기로 줄일 수 있는 몫(0.49억)이고, 담금질은 그중 <b>59%</b>를 안 본 달에서 실제로 줄였습니다.</p>
+        </dd>
+        <dt>알게 된 것</dt>
+        <dd>
+          <ul>
+            <li><b>대회가 준 참조 배정은 무작위보다도 나빴습니다.</b> 무작위 200개 중 93%가 참조 배정보다 좋았습니다.</li>
+            <li><b>논문 방법만 쓰면 오히려 나빠졌습니다.</b> 무작위 200개 모두보다 나빴습니다. 큰 발전소부터 그때그때 가장 좋은 팀에 넣다 보면 한 팀이 먼저 꽉 차고, 남은 발전소는 선택권 없이 다른 팀으로 갑니다. 논문 규칙(팀 3~9개, 계단식 정산)과 우리 규칙(팀 2개, 비례 벌금)이 달라서 생긴 차이로 보입니다. 다만 <b>출발점으로는 쓸모가 있어서</b>, 여기서 담금질을 하면 가장 좋은 결과가 나왔습니다.</li>
+            <li><b>제안서의 스펙트럴 방법도 잘 통했습니다.</b> 계산 한 번으로 무작위의 96.5%를 이겼습니다.</li>
+            <li><b>팀 나누기의 효과는 예측 개선보다 작습니다.</b> 예측 개선은 5.8%, 팀 나누기는 추가로 1.4%였습니다. 발전소가 250개나 되면 어떻게 나눠도 각 팀 안에서 오차가 이미 많이 상쇄되기 때문입니다. 실제로 팀으로 묶기만 해도 오차가 발전소별 합의 약 55% 수준으로 줄어듭니다.</li>
+            <li>고를 때 본 달에서는 20.76억, 안 본 달에서는 20.87억이었습니다. 차이가 작아서 과적합이 심하지 않습니다.</li>
+          </ul>
+        </dd>
+        <dt>최종 구성</dt>
+        <dd>
+          <p>모의고사 1년 전체로 다시 골라서 <code>outputs/step4_composition.csv</code>에 저장했습니다 (제출용).</p>
+          <ul>
+            <li>G1: 113곳, 20,050kW / G2: 140곳, 22,606kW</li>
+            <li>900kW 넘는 대형 발전소 10곳은 4곳 / 6곳으로 나뉘었습니다.</li>
+            <li>참조 배정과 비교하면 117곳의 팀이 바뀌었습니다.</li>
+          </ul>
+        </dd>
+      </dl>
+    </article>
 
     <article class="entry">
       <header><h3>3단계 · 팀 합계에 보정 배율 곱하기</h3><span class="pill">완료 · 11/28 · 효과 없음</span></header>
