@@ -1,0 +1,326 @@
+<title>OIBC 2026 VPP 프로젝트 노트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 한 줄 기둥(본문 46rem) + 상단 진행 상태 띠. 문제 이해 → 진행 기록 → 용어 사전 순서로 읽는다. */
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --fg: #17202b;
+  --muted: #5b6675;
+  --line: #dde3ea;
+  --sun: #d97a06;          /* 태양 = 강조 */
+  --sun-soft: #fff1dc;
+  --sky: #2463b8;          /* 하늘 = 보조 */
+  --sky-soft: #e5effb;
+  --good: #1d7a4f;
+  --good-soft: #e2f4ea;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161d; --surface: #18202a; --fg: #e6ebf1; --muted: #9aa6b4; --line: #2a3542;
+  --sun: #f4a340; --sun-soft: #3a2a12; --sky: #7fb0f0; --sky-soft: #172a42;
+  --good: #5fcf98; --good-soft: #143326; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #18202a; --fg: #e6ebf1; --muted: #9aa6b4; --line: #2a3542;
+  --sun: #f4a340; --sun-soft: #3a2a12; --sky: #7fb0f0; --sky-soft: #172a42;
+  --good: #5fcf98; --good-soft: #143326; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.75; }
+.wrap { max-width: 46rem; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 3rem; }
+h1, h2, h3 { line-height: 1.35; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.9rem; font-weight: 700; }
+h2 { font-size: 1.4rem; font-weight: 700; padding-bottom: .5rem; border-bottom: 2px solid var(--fg); }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; }
+section { display: grid; gap: 1.25rem; min-width: 0; }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; color: var(--muted); font-weight: 500; }
+.lead { color: var(--muted); }
+.num, td.n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--sky-soft); padding: .05em .35em; border-radius: 4px; }
+
+/* 진행 상태 띠 */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; margin-top: 1rem; }
+.steps div { padding: .5rem .6rem; border-radius: 6px; font-size: .8rem; line-height: 1.4; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+.steps b { display: block; font-size: .72rem; letter-spacing: .05em; }
+.steps .done { background: var(--good-soft); border-color: transparent; color: var(--good); }
+.steps .now { background: var(--sun-soft); border-color: var(--sun); color: var(--fg); }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr 1fr; } }
+
+/* 이야기 블록 */
+.story { display: grid; gap: .6rem; }
+.callout { background: var(--sun-soft); border-radius: 8px; padding: 1rem 1.2rem; }
+.callout.sky { background: var(--sky-soft); }
+ul, ol { margin: 0; padding-left: 1.3rem; display: grid; gap: .3rem; }
+
+/* 표 */
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: .82rem; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.best td { background: var(--good-soft); }
+
+/* 진행 기록 카드 */
+.log { display: grid; gap: 1.25rem; }
+.entry { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.4rem; display: grid; gap: .9rem; min-width: 0; }
+.entry header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; justify-content: space-between; }
+.pill { font-size: .75rem; font-weight: 500; padding: .1rem .6rem; border-radius: 99px; background: var(--good-soft); color: var(--good); }
+.pill.now { background: var(--sun-soft); color: var(--sun); }
+.kv { display: grid; grid-template-columns: 6.5rem 1fr; gap: .4rem 1rem; }
+.kv dt { color: var(--muted); font-size: .85rem; font-weight: 500; padding-top: .15rem; }
+.kv dd { margin: 0; min-width: 0; }
+@media (max-width: 520px) { .kv { grid-template-columns: 1fr; } .kv dt { padding-top: .5rem; } }
+
+/* 점수 막대 */
+.bars { display: grid; gap: .55rem; }
+.bar { display: grid; grid-template-columns: 9.5rem 1fr 5.5rem; gap: .75rem; align-items: center; font-size: .88rem; }
+.bar .track { height: 14px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--sky); }
+.bar.best .fill { background: var(--good); }
+.bar .v { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .bar { grid-template-columns: 1fr 4.5rem; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+
+svg text { fill: var(--fg); font-family: var(--font-body); }
+svg .muted { fill: var(--muted); }
+dl.glossary { display: grid; grid-template-columns: 8rem 1fr; gap: .6rem 1rem; margin: 0; }
+dl.glossary dt { font-weight: 700; }
+dl.glossary dd { margin: 0; color: var(--fg); }
+@media (max-width: 520px) { dl.glossary { grid-template-columns: 1fr; } dl.glossary dd { margin-bottom: .5rem; } }
+footer { color: var(--muted); font-size: .82rem; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">빅데이터 개론 · 2026 가을 · 정은진 · 이예나</div>
+  <h1>OIBC 2026 VPP 프로젝트 노트</h1>
+  <p class="lead">태양광 발전소 253개를 두 팀으로 나누고, 각 팀이 내일 시간마다 전기를 얼마나 만들지 맞혀서 벌금을 줄이는 프로젝트입니다. 단계가 끝날 때마다 이 페이지에 기록을 추가합니다.</p>
+  <div class="steps" aria-label="진행 단계">
+    <div class="done"><b>1단계 · 완료</b>기준선 채점</div>
+    <div class="done"><b>2단계 · 완료</b>예측 개선</div>
+    <div class="now"><b>3단계 · 다음</b>팀 단위 보정</div>
+    <div><b>4단계</b>팀 나누기 최적화</div>
+    <div><b>5단계</b>분석·발표</div>
+  </div>
+</header>
+
+<!-- ═══════════════ 문제 이해 ═══════════════ -->
+<section id="problem">
+  <h2>문제를 아주 쉽게</h2>
+
+  <div class="story">
+    <h3>등장인물</h3>
+    <ul>
+      <li><b>태양광 발전소 253개</b>: 햇빛으로 전기를 만들어 파는 작은 가게들입니다. 대부분 100kW 정도로 작습니다.</li>
+      <li><b>전력 시장</b>: 전기를 사 주는 큰 시장입니다. 규칙이 까다롭습니다.</li>
+      <li><b>우리</b>: 작은 발전소들을 모아서 대신 시장에 파는 중개인입니다.</li>
+    </ul>
+  </div>
+
+  <div class="story">
+    <h3>시장의 규칙: 내일 얼마나 팔지 오늘 약속해</h3>
+    <p>전력 시장은 "내일 1시간마다 전기를 몇 kWh 보낼지 <b>오늘 오후 5시까지</b> 약속해. 약속과 실제가 다르면 <b>벌금</b>이야"라고 말합니다. 전기가 갑자기 모자라거나 남으면 정전이 날 수 있어서 미리 알아야 하기 때문입니다.</p>
+    <p>그런데 태양광은 날씨에 따라 들쭉날쭉합니다. 구름이 끼면 발전량이 반으로 줄어듭니다. 그래서 <b>내일 날씨 예보를 보고 발전량을 잘 맞히는 것</b>이 돈을 버는 방법입니다.</p>
+  </div>
+
+  <div class="story">
+    <h3>벌금 계산법</h3>
+    <div class="callout">
+      <p><b>벌금 = 틀린 양(kWh) × 그 시간 전기 가격(SMP) × 시간대 가중치(k)</b></p>
+      <ul>
+        <li>더 많이 말해도, 더 적게 말해도 똑같이 벌금입니다.</li>
+        <li>전기가 비싼 시간에 틀리면 벌금이 큽니다.</li>
+        <li>낮 10시~15시에 틀리면 벌금이 <b>3배</b>입니다 (k = 3).</li>
+      </ul>
+    </div>
+    <p>1년 동안의 이 값을 모두 더한 것이 <b>W</b>입니다. 실제로 내는 돈은 W의 10%입니다. <b>우리 목표는 W를 최대한 작게 만드는 것</b>입니다.</p>
+  </div>
+
+  <div class="story">
+    <h3>묶으면 벌금이 줄어든다</h3>
+    <p>작은 발전소는 혼자서는 시장에 못 들어가서(최소 20,000kW 필요) 여러 개를 한 팀으로 묶어 팝니다. 벌금은 <b>팀 전체 합계</b>로 계산합니다.</p>
+    <div class="tbl">
+      <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="발전소 가는 20 적게, 나는 20 많이 만들어서 따로 계산하면 오차 40, 묶으면 0">
+        <line x1="20" y1="100" x2="620" y2="100" stroke="var(--line)" stroke-width="2"/>
+        <text x="20" y="92" font-size="12" class="muted">약속한 양</text>
+        <rect x="70" y="100" width="70" height="60" fill="var(--sky)"/>
+        <text x="105" y="185" font-size="13" text-anchor="middle">발전소 가</text>
+        <text x="105" y="130" font-size="13" text-anchor="middle" style="fill:#fff">−20</text>
+        <rect x="170" y="40" width="70" height="60" fill="var(--sun)"/>
+        <text x="205" y="185" font-size="13" text-anchor="middle">발전소 나</text>
+        <text x="205" y="75" font-size="13" text-anchor="middle" style="fill:#fff">+20</text>
+        <text x="155" y="28" font-size="14" text-anchor="middle" font-weight="700">따로 계산: 벌금 40</text>
+        <text x="330" y="105" font-size="26" text-anchor="middle" class="muted">→</text>
+        <rect x="410" y="96" width="160" height="8" fill="var(--good)"/>
+        <text x="490" y="185" font-size="13" text-anchor="middle">가 + 나 한 팀</text>
+        <text x="490" y="80" font-size="14" text-anchor="middle" font-weight="700">묶어서 계산: 벌금 0</text>
+      </svg>
+    </div>
+    <p>한쪽이 모자란 만큼 다른 쪽이 채워 줍니다. 이것을 <b>오차 상쇄</b>라고 합니다.</p>
+  </div>
+
+  <div class="story">
+    <h3>조건: 반드시 두 팀으로 나눠야 한다</h3>
+    <ul>
+      <li>253개를 <b>G1 팀, G2 팀</b>으로 나눕니다. 한 곳도 빠지면 안 됩니다.</li>
+      <li>각 팀 크기는 <b>20,000kW 이상</b>입니다. 전체가 42,655kW라서 거의 반반입니다.</li>
+      <li>벌금은 팀마다 따로 계산해서 더합니다. G1과 G2는 서로 메워 주지 않습니다.</li>
+    </ul>
+    <p>그래서 <b>어떤 발전소끼리 같은 팀에 넣느냐</b>에 따라서도 벌금이 달라집니다.</p>
+  </div>
+
+  <div class="story">
+    <h3>우리가 내는 숙제 두 개</h3>
+    <div class="tbl"><table>
+      <tr><th>숙제</th><th>파일</th><th>내용</th></tr>
+      <tr><td>① 팀 나누기</td><td><code>composition.csv</code></td><td>253줄. 발전소마다 G1 또는 G2</td></tr>
+      <tr><td>② 발전량 맞히기</td><td><code>forecast.csv</code></td><td>1년 8,760시간 × 2팀 = 17,520개 숫자 (kWh)</td></tr>
+    </table></div>
+    <div class="callout sky"><p><b>한 줄 요약.</b> 발전소들을 두 팀으로 잘 나누고, 각 팀이 내일 시간마다 전기를 얼마나 만들지 날씨 예보로 맞혀서 벌금을 최소로 만든다.</p></div>
+  </div>
+
+  <div class="story">
+    <h3>우리가 가진 재료</h3>
+    <div class="tbl"><table>
+      <tr><th>재료</th><th>비유</th><th>쓰임</th></tr>
+      <tr><td><code>sites.csv</code></td><td>출석부 (이름, 크기, 근처 날씨 관측소)</td><td>팀 나누기, 크기 제한</td></tr>
+      <tr><td><code>generation</code></td><td>지난 4년 매시간 실제 발전량</td><td><b>정답지</b> (공부용)</td></tr>
+      <tr><td><code>forecast_wa / wb</code></td><td>전날 발표된 "내일 날씨" (두 회사, 10시·17시 발표)</td><td><b>문제지</b></td></tr>
+      <tr><td><code>observed</code></td><td>실제로 어떤 날씨였는지</td><td>과거에만 있음, 분석용</td></tr>
+      <tr><td><code>smp.csv</code></td><td>시간별 전기 가격</td><td>벌금 계산</td></tr>
+    </table></div>
+    <p>시험 기간에는 <b>날씨 예보만</b> 있습니다. 그래서 컴퓨터(LightGBM)에게 "예보가 이랬을 때 실제 발전량은 이만큼이었어"를 과거 기록으로 가르치고, 새 예보를 주면 맞히게 합니다.</p>
+  </div>
+
+  <div class="story">
+    <h3>정답이 없는 시험을 어떻게 채점하나</h3>
+    <p>대회의 진짜 시험(2025-06 ~ 2026-05)은 정답이 공개되지 않았습니다. 그래서 <b>작년 1년(2024-06 ~ 2025-05)을 모의고사</b>로 씁니다. 모의고사 정답을 미리 보면 안 되니까, 컴퓨터는 그 이전 2년(2022-06 ~ 2024-05)으로만 공부합니다.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 점수판 ═══════════════ -->
+<section id="score">
+  <h2>점수판</h2>
+  <p class="lead">모의고사(2024-06 ~ 2025-05)에서 잰 결과입니다. 막대는 <b>기준선보다 W를 몇 % 줄였는지</b>를 나타내고, 길수록 좋습니다. 오른쪽 숫자는 W입니다. 팀 구성은 대회가 준 참조 배정으로 고정했습니다.</p>
+  <div class="bars" id="bars">
+    <div class="bar"><span>A. 기준선</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">22.46억</span></div>
+    <div class="bar"><span>B. 두 예보 한 모델</span><div class="track"><div class="fill" style="width:58%"></div></div><span class="v">21.67억 −3.5%</span></div>
+    <div class="bar"><span>C. + L1 손실</span><div class="track"><div class="fill" style="width:71%"></div></div><span class="v">21.50억 −4.3%</span></div>
+    <div class="bar best"><span>D. + 벌금 가중치</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="v">21.16억 −5.8%</span></div>
+    <div class="bar"><span>E. + 발전소 ID</span><div class="track"><div class="fill" style="width:73%"></div></div><span class="v">21.47억 −4.4%</span></div>
+  </div>
+  <p class="lead">막대 눈금: 끝까지 채우면 −6%.</p>
+</section>
+
+<!-- ═══════════════ 진행 기록 ═══════════════ -->
+<section id="log">
+  <h2>진행 기록</h2>
+  <div class="log">
+
+    <!--NEXT-->
+
+    <article class="entry">
+      <header><h3>2단계 · 예측하는 컴퓨터를 더 똑똑하게</h3><span class="pill">완료 · 11/28</span></header>
+      <dl class="kv">
+        <dt>한 일</dt>
+        <dd>기준선에서 <b>한 번에 하나씩만</b> 바꿔 가며 W가 얼마나 줄어드는지 쟀습니다 (Ablation). 팀 구성은 그대로 두고 예측만 바꿨습니다.</dd>
+        <dt>왜 필요한가</dt>
+        <dd>여러 개를 한꺼번에 바꾸면 무엇 덕분에 좋아졌는지 알 수 없습니다. 하나씩 더하면 각 아이디어의 효과를 따로 보여 줄 수 있고, 발표에서 "왜 이 방법을 골랐나"의 근거가 됩니다.</dd>
+        <dt>바꾼 것</dt>
+        <dd>
+          <ol>
+            <li><b>B. 두 예보를 한 모델에</b>: 기준선은 10시 예보 모델, 17시 예보 모델을 따로 만들어 평균을 냈습니다. 이제 한 모델이 두 예보를 나란히 보고, 두 예보가 얼마나 달라졌는지도 봅니다. 예보가 하루 사이 크게 바뀌었다면 날씨가 불확실하다는 신호입니다.</li>
+            <li><b>C. L1 손실</b>: 벌금은 |틀린 양|으로 매깁니다. 그런데 기준선은 틀린 양²(L2)으로 공부했습니다. 채점 방식과 공부 방식을 맞췄습니다.</li>
+            <li><b>D. 벌금 가중치</b>: 모든 시간을 똑같이 공부하던 것을, 벌금이 큰 시간을 더 열심히 공부하도록 바꿨습니다. 가중치 = 설비용량 × 전기 가격 × k. 큰 발전소, 비싼 시간, 낮 시간이 더 중요해집니다.</li>
+            <li><b>E. 발전소 ID</b>: 발전소마다 다른 버릇(패널 방향, 노후)을 배우게 하려고 발전소 번호를 추가로 넣어 봤습니다.</li>
+          </ol>
+        </dd>
+        <dt>바꾼 코드</dt>
+        <dd><code>step2_forecast_improve.py</code>를 새로 만들었습니다. 두 예보를 나란히 붙이는 함수(<code>features_both_rounds</code>)를 추가했고, 시험 기간에 한쪽 예보가 비면 다른 쪽으로 채웁니다. 채점은 1단계와 같은 <code>common.py</code>를 씁니다.</dd>
+        <dt>결과</dt>
+        <dd>
+          <div class="tbl"><table>
+            <tr><th>방법</th><th class="n">W</th><th class="n">감소율</th><th class="n">오차율</th></tr>
+            <tr><td>A. 기준선</td><td class="n">22.46억</td><td class="n">—</td><td class="n">13.47%</td></tr>
+            <tr><td>B. 두 예보 한 모델</td><td class="n">21.67억</td><td class="n">3.5%</td><td class="n">13.03%</td></tr>
+            <tr><td>C. + L1 손실</td><td class="n">21.50억</td><td class="n">4.3%</td><td class="n">12.90%</td></tr>
+            <tr class="best"><td>D. + 벌금 가중치</td><td class="n">21.16억</td><td class="n">5.8%</td><td class="n">12.74%</td></tr>
+            <tr><td>E. + 발전소 ID</td><td class="n">21.47억</td><td class="n">4.4%</td><td class="n">12.93%</td></tr>
+          </table></div>
+        </dd>
+        <dt>알게 된 것</dt>
+        <dd>
+          <ul>
+            <li>B, C, D는 하나씩 더할 때마다 W가 줄었습니다. <b>채점 방식에 맞춰 공부시키는 것이 효과가 있다</b>는 뜻입니다.</li>
+            <li>E(발전소 ID)는 오히려 나빠졌습니다. 2024년에 새로 들어온 발전소가 많아서(약 80곳), 공부 기간에 거의 본 적 없는 번호를 시험에서 만난 것으로 보입니다. 그래서 E는 쓰지 않고 <b>D를 다음 단계의 기준</b>으로 씁니다.</li>
+            <li>예측만 바꿔서는 5.8% 정도 줄었습니다. 다음은 팀 단위로 보정하고 팀 구성을 바꿔서 더 줄일 차례입니다.</li>
+          </ul>
+        </dd>
+      </dl>
+    </article>
+
+    <article class="entry">
+      <header><h3>1단계 · 기준선을 모의고사로 채점</h3><span class="pill">완료 · 11/28</span></header>
+      <dl class="kv">
+        <dt>한 일</dt>
+        <dd>대회가 준 기본 방법(<code>baseline.py</code>)을 그대로 쓰되, 기간만 1년 앞당겨서 모의고사를 풀고 채점했습니다.</dd>
+        <dt>왜 필요한가</dt>
+        <dd>이 점수가 <b>출발선(0점)</b>입니다. 출발선이 없으면 나중에 "좋아졌다"를 증명할 수 없습니다. 과제의 "평가 지표와 검증 전략" 항목이 바로 이 부분입니다.</dd>
+        <dt>바꾼 코드</dt>
+        <dd>
+          <ul>
+            <li>원본 폴더는 수정하지 않고 <code>project/</code> 폴더를 새로 만들었습니다.</li>
+            <li><code>common.py</code>: 모든 단계가 함께 쓰는 <b>채점표</b>. 데이터 읽기, 기간 정의, W 계산.</li>
+            <li><code>step1_baseline_validation.py</code>: baseline.py의 모델을 그대로 가져와 학습 기간만 2022-06 ~ 2024-05로, 예측 기간을 2024-06 ~ 2025-05로 바꿈.</li>
+          </ul>
+        </dd>
+        <dt>해결한 문제</dt>
+        <dd>모의고사 1년 중 253개소가 <b>모두 기록된 시간은 3,802시간</b>뿐이었습니다 (통신 장애 등으로 결측). 기록이 없는 발전소·시각은 예측도 같이 빼고 채점하기로 했습니다. 결석한 학생은 그날 채점에서 빼는 것과 같습니다. 모든 방법을 같은 규칙으로 채점하므로 비교는 공정합니다.</dd>
+        <dt>결과</dt>
+        <dd>
+          <div class="tbl"><table>
+            <tr><th>항목</th><th class="n">기준선</th><th class="n">무조건 0 예측</th></tr>
+            <tr><td>페널티 W</td><td class="n">22.46억</td><td class="n">172.82억</td></tr>
+            <tr><td>매전수익</td><td class="n">74.98억</td><td class="n">74.98억</td></tr>
+            <tr><td>정산금 S = 수익 − 0.1·W</td><td class="n">72.73억</td><td class="n">57.69억</td></tr>
+            <tr><td>오차율</td><td class="n">13.47%</td><td class="n">100%</td></tr>
+            <tr><td>오차 상쇄율</td><td class="n">0.564</td><td class="n">—</td></tr>
+          </table></div>
+        </dd>
+        <dt>알게 된 것</dt>
+        <dd>
+          <ul>
+            <li>오차율 13.5%는 실제 제도의 허용 오차(8%, 앞으로 6%)보다 커서 예측을 개선할 여지가 많습니다.</li>
+            <li>오차 상쇄율 0.56: 묶어서 계산하니 발전소별 오차를 그냥 더한 것보다 <b>오차가 44% 작아졌습니다.</b> 오차 상쇄 효과가 실제 데이터에서 확인됐습니다.</li>
+          </ul>
+        </dd>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ═══════════════ 용어 ═══════════════ -->
+<section id="glossary">
+  <h2>용어 사전</h2>
+  <dl class="glossary">
+    <dt>VPP (집합자원)</dt><dd>작은 발전소 여러 개를 묶어 하나처럼 시장에 파는 것. 가상발전소라고도 합니다.</dd>
+    <dt>SMP</dt><dd>시간별 전기 가격 (원/kWh).</dd>
+    <dt>k</dt><dd>시간대 가중치. 낮 10~15시(시각 표기 11~15시)는 3, 나머지는 1.</dd>
+    <dt>W</dt><dd>1년 동안의 SMP × k × |예측 − 실제| 합계. 작을수록 좋습니다.</dd>
+    <dt>이용률</dt><dd>발전량 ÷ 설비용량. 큰 발전소와 작은 발전소를 같은 눈금으로 비교하려고 씁니다.</dd>
+    <dt>LightGBM</dt><dd>표 형태 데이터에 강한 머신러닝 모델. 질문(예: 구름이 50%보다 많나?)을 여러 번 던져 답을 좁혀 가는 나무를 수백 개 모아 씁니다.</dd>
+    <dt>L1 / L2 손실</dt><dd>모델이 틀린 정도를 재는 방식. L1은 |틀린 양|, L2는 틀린 양². 벌금이 |틀린 양|이므로 L1이 채점과 맞습니다.</dd>
+    <dt>검증 (모의고사)</dt><dd>정답을 아는 기간을 떼어 두고, 그 기간을 보지 않고 공부한 모델로 채점해 보는 것.</dd>
+    <dt>Ablation</dt><dd>바꾼 것을 하나씩 더해 가며 각각이 얼마나 도움이 됐는지 재는 실험.</dd>
+    <dt>오차 상쇄율</dt><dd>팀 오차 ÷ 발전소별 오차의 합. 낮을수록 묶어서 이득을 많이 본 것입니다.</dd>
+  </dl>
+</section>
+
+<footer>코드: github.com/lyemee/OIBC2026 · 데이터: 2026 POSTECH OIBC 빅데이터 경진대회 제공 (레포에는 포함하지 않음)</footer>
+</div>
