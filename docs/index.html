@@ -103,8 +103,8 @@ footer { color: var(--muted); font-size: .82rem; }
   <div class="steps" aria-label="진행 단계">
     <div class="done"><b>1단계 · 완료</b>기준선 채점</div>
     <div class="done"><b>2단계 · 완료</b>예측 개선</div>
-    <div class="now"><b>3단계 · 다음</b>팀 단위 보정</div>
-    <div><b>4단계</b>팀 나누기 최적화</div>
+    <div class="done"><b>3단계 · 완료</b>팀 단위 보정</div>
+    <div class="now"><b>4단계 · 다음</b>팀 나누기 최적화</div>
     <div><b>5단계</b>분석·발표</div>
   </div>
 </header>
@@ -253,6 +253,7 @@ footer { color: var(--muted); font-size: .82rem; }
     <div class="bar"><span>C. + L1 손실</span><div class="track"><div class="fill" style="width:71%"></div></div><span class="v">21.50억 −4.3%</span></div>
     <div class="bar best"><span>D. + 벌금 가중치</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="v">21.16억 −5.8%</span></div>
     <div class="bar"><span>E. + 발전소 ID</span><div class="track"><div class="fill" style="width:73%"></div></div><span class="v">21.47억 −4.4%</span></div>
+    <div class="bar"><span>D + 팀 보정 (3단계)</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="v">21.49억 −4.3%</span></div>
   </div>
   <p class="lead">막대 눈금: 끝까지 채우면 −6%.</p>
 </section>
@@ -263,6 +264,44 @@ footer { color: var(--muted); font-size: .82rem; }
   <div class="log">
 
     <!--NEXT-->
+
+    <article class="entry">
+      <header><h3>3단계 · 팀 합계에 보정 배율 곱하기</h3><span class="pill">완료 · 11/28 · 효과 없음</span></header>
+      <dl class="kv">
+        <dt>한 일</dt>
+        <dd>2단계 예측을 팀별로 더한 값에 <b>보정 배율</b>을 곱해 봤습니다. "G2 팀 예측은 늘 3% 적게 나온다"면 1.03을 곱하는 식입니다. 배율을 몇 칸으로 나눠 정할지 네 가지 방식을 비교했습니다.</dd>
+        <dt>왜 해 봤나</dt>
+        <dd>2단계 모델은 <b>발전소 하나하나</b>를 맞히도록 공부했는데, 벌금은 <b>팀 합계</b>로 매깁니다. 발전소별로 가장 좋은 답을 더한 것이 팀 합계로 가장 좋은 답은 아닐 수 있습니다. 또 모델이 특정 시간대에 늘 적게 말하는 습관이 있으면 고칠 수 있습니다.</dd>
+        <dt>엿보기 방지</dt>
+        <dd>배율을 모의고사 정답을 보고 정하면 반칙입니다. 그래서 그 전 1년(2023-06 ~ 2024-05)을 <b>연습 문제</b>로 만들었습니다. 2021-01 ~ 2023-05로 공부한 모델이 연습 문제를 풀고, 거기서 배율을 정한 뒤 모의고사에 적용했습니다.</dd>
+        <dt>바꾼 코드</dt>
+        <dd><code>step3_group_calibration.py</code>를 새로 만들었습니다. 2단계의 모델 D와 특징 함수를 그대로 가져다 씁니다. 배율 후보 0.70 ~ 1.30을 0.005 간격으로 모두 넣어 보고, 벌금이 가장 작은 값을 고릅니다.</dd>
+        <dt>결과</dt>
+        <dd>
+          <div class="tbl"><table>
+            <tr><th>보정 방식</th><th class="n">칸 수</th><th class="n">W</th><th class="n">2단계 대비</th></tr>
+            <tr class="best"><td>보정 없음 (2단계 D)</td><td class="n">—</td><td class="n">21.16억</td><td class="n">—</td></tr>
+            <tr><td>팀별 배율 1개</td><td class="n">2</td><td class="n">21.73억</td><td class="n">+2.7% 나빠짐</td></tr>
+            <tr><td>팀 × 시간대</td><td class="n">48</td><td class="n">21.78억</td><td class="n">+2.9% 나빠짐</td></tr>
+            <tr><td>팀 × 시간대 × 계절</td><td class="n">192</td><td class="n">22.09억</td><td class="n">+4.4% 나빠짐</td></tr>
+            <tr><td>팀 × 시간대 × 맑음 정도</td><td class="n">85</td><td class="n">21.49억</td><td class="n">+1.5% 나빠짐</td></tr>
+          </table></div>
+        </dd>
+        <dt>왜 나빠졌나</dt>
+        <dd>
+          <ul>
+            <li><b>고칠 습관이 거의 없었습니다.</b> 모의고사에서 2단계 예측 합계는 실제의 G1 100.7%, G2 99.8%였습니다. 이미 거의 정확합니다.</li>
+            <li><b>반칙을 해도 조금밖에 안 줄어듭니다.</b> 모의고사 정답을 보고 배율을 고르는 반칙 보정도 W를 최대 2%(21.16억 → 20.73억)밖에 못 줄였습니다. 보정으로 얻을 수 있는 몫 자체가 작습니다.</li>
+            <li><b>연습 문제가 모의고사와 달랐습니다.</b> 연습 문제 기간(2023-06 ~ 2024-05)에는 기록이 있는 발전소가 109 ~ 205곳뿐이었고, 모의고사 기간에는 250곳이 넘었습니다. 팀 구성원이 다르니 연습 문제에서 배운 습관(G1 × 0.985, G2 × 1.035)이 모의고사에는 맞지 않았습니다.</li>
+            <li>칸을 잘게 나눌수록(계절까지 나누면 192칸) 더 나빠졌습니다. 칸마다 데이터가 적어서 우연히 생긴 패턴까지 외워 버린 것입니다 (과적합).</li>
+          </ul>
+        </dd>
+        <dt>결정</dt>
+        <dd><b>보정은 쓰지 않고 2단계 D를 그대로 씁니다.</b> 효과가 없었다는 것도 결과입니다. 보고서에는 "예측 모델이 이미 치우침이 거의 없어서 팀 단위 보정의 이득이 작았다"로 정리합니다.</dd>
+        <dt>4단계 주의점</dt>
+        <dd>팀 나누기를 하려면 발전소마다 과거 오차 기록이 필요합니다. 그런데 2024년 전에는 기록이 없는 발전소가 많습니다. 4단계에서 이 문제를 어떻게 다룰지 먼저 정해야 합니다.</dd>
+      </dl>
+    </article>
 
     <article class="entry">
       <header><h3>2단계 · 예측하는 컴퓨터를 더 똑똑하게</h3><span class="pill">완료 · 11/28</span></header>

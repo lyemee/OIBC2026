@@ -10,6 +10,7 @@ handover 2/
     ├── common.py             # 데이터 읽기, 검증 구간, 페널티 W 계산
     ├── step1_baseline_validation.py
     ├── step2_forecast_improve.py
+    ├── step3_group_calibration.py
     ├── docs/index.html       # 진행 기록 페이지
     └── outputs/              # 점수 요약 csv
 ```
@@ -19,6 +20,7 @@ handover 2/
 pip install pandas numpy pyarrow lightgbm
 python step1_baseline_validation.py   # 기준선 검증 W
 python step2_forecast_improve.py      # 예측 개선 Ablation
+python step3_group_calibration.py     # 팀 단위 보정 (효과 없음)
 ```
 
 ## 검증 설계
