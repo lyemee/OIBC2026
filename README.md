@@ -10,6 +10,7 @@ handover 2/
     ├── common.py             # 데이터 읽기, 검증 구간, 페널티 W 계산
     ├── step1_baseline_validation.py
     ├── step2_forecast_improve.py
+    ├── step2b_forecast_more.py
     ├── step3_group_calibration.py
     ├── step4_composition.py
     ├── docs/index.html       # 진행 기록 페이지
@@ -23,6 +24,8 @@ python step1_baseline_validation.py   # 기준선 검증 W
 python step2_forecast_improve.py      # 예측 개선 Ablation
 python step3_group_calibration.py     # 팀 단위 보정 (효과 없음)
 python step4_composition.py           # 팀 나누기 최적화
+python step2b_forecast_more.py        # 예측 추가 개선 (데이터, 앞뒤 시간 예보, 설정)
+python step4_composition.py --pred step2b_val_pred_sites.parquet --tag step4b   # 최종
 ```
 
 ## 검증 설계

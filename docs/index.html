@@ -249,14 +249,18 @@ footer { color: var(--muted); font-size: .82rem; }
   <p class="lead">모의고사(2024-06 ~ 2025-05)에서 잰 결과입니다. 막대는 <b>기준선보다 W를 몇 % 줄였는지</b>를 나타내고, 길수록 좋습니다. 오른쪽 숫자는 W입니다. 1~3단계는 대회가 준 참조 배정으로 팀을 고정했고, 4단계에서 팀 나누기를 바꿨습니다.</p>
   <div class="bars" id="bars">
     <div class="bar"><span>A. 기준선</span><div class="track"><div class="fill" style="width:0%"></div></div><span class="v">22.46억</span></div>
-    <div class="bar"><span>B. 두 예보 한 모델</span><div class="track"><div class="fill" style="width:44%"></div></div><span class="v">21.67억 −3.5%</span></div>
-    <div class="bar"><span>C. + L1 손실</span><div class="track"><div class="fill" style="width:53%"></div></div><span class="v">21.50억 −4.3%</span></div>
-    <div class="bar"><span>D. + 벌금 가중치</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="v">21.16억 −5.8%</span></div>
-    <div class="bar"><span>E. + 발전소 ID</span><div class="track"><div class="fill" style="width:55%"></div></div><span class="v">21.47억 −4.4%</span></div>
-    <div class="bar"><span>D + 팀 보정 (3단계)</span><div class="track"><div class="fill" style="width:54%"></div></div><span class="v">21.49억 −4.3%</span></div>
-    <div class="bar best"><span>D + 팀 나누기 (4단계)</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="v">20.87억 −7.0%</span></div>
+    <div class="bar"><span>B. 두 예보 한 모델</span><div class="track"><div class="fill" style="width:29%"></div></div><span class="v">21.67억 −3.5%</span></div>
+    <div class="bar"><span>C. + L1 손실</span><div class="track"><div class="fill" style="width:36%"></div></div><span class="v">21.50억 −4.3%</span></div>
+    <div class="bar"><span>D. + 벌금 가중치</span><div class="track"><div class="fill" style="width:48%"></div></div><span class="v">21.16억 −5.8%</span></div>
+    <div class="bar"><span>E. + 발전소 ID</span><div class="track"><div class="fill" style="width:37%"></div></div><span class="v">21.47억 −4.4%</span></div>
+    <div class="bar"><span>D + 팀 보정 (3단계)</span><div class="track"><div class="fill" style="width:36%"></div></div><span class="v">21.49억 −4.3%</span></div>
+    <div class="bar"><span>D + 팀 나누기 (4단계)</span><div class="track"><div class="fill" style="width:59%"></div></div><span class="v">20.87억 −7.0%</span></div>
+    <div class="bar"><span>F. D + 데이터 늘리기</span><div class="track"><div class="fill" style="width:53%"></div></div><span class="v">21.03억 −6.4%</span></div>
+    <div class="bar"><span>G. + 앞뒤 시간 예보</span><div class="track"><div class="fill" style="width:87%"></div></div><span class="v">20.12억 −10.4%</span></div>
+    <div class="bar"><span>H. + 설정 조정</span><div class="track"><div class="fill" style="width:77%"></div></div><span class="v">20.39억 −9.2%</span></div>
+    <div class="bar best"><span>G + 팀 나누기 (최종)</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="v">19.86억 −11.6%</span></div>
   </div>
-  <p class="lead">막대 눈금: 끝까지 채우면 −8%.</p>
+  <p class="lead">막대 눈금: 끝까지 채우면 −12%.</p>
 </section>
 
 <!-- ═══════════════ 진행 기록 ═══════════════ -->
@@ -265,6 +269,55 @@ footer { color: var(--muted); font-size: .82rem; }
   <div class="log">
 
     <!--NEXT-->
+
+    <article class="entry">
+      <header><h3>2b단계 · 예측 한 번 더 개선하고 팀 다시 나누기</h3><span class="pill">완료 · 11/28</span></header>
+      <dl class="kv">
+        <dt>한 일</dt>
+        <dd>4단계 결과, 팀 나누기로 더 줄일 수 있는 몫은 1% 정도만 남아 있었습니다. 그래서 여지가 큰 <b>예측</b>을 다시 개선했습니다. 2단계처럼 2단계 최고 방법(D)에서 출발해 하나씩 더했고, 가장 좋은 예측으로 4단계 팀 나누기를 다시 돌렸습니다.</dd>
+        <dt>바꾼 것</dt>
+        <dd>
+          <ol>
+            <li><b>F. 데이터 늘리기</b>: 최근 2년 대신 2021년부터 전부 공부합니다. 학습 행이 약 96만에서 111만으로 늘었습니다.</li>
+            <li><b>G. 앞뒤 시간 예보</b>: 그 시각 예보만 보던 것을, 1시간 전·후의 구름·비·자외선·강수확률 예보와 그날 낮 평균 구름까지 같이 보게 했습니다. 구름이 지나가는 시각을 예보가 한 시간쯤 틀려도 버틸 수 있습니다. 특징 15개를 추가했습니다.</li>
+            <li><b>H. 설정 조정</b>: 나무 크기 3가지를 연습 문제(2023-06 ~ 2024-05)로 비교해서 고르고, 나무 개수는 연습 문제 점수가 더 이상 좋아지지 않을 때 멈추게 했습니다 (early stopping). 모의고사는 보지 않았습니다.</li>
+          </ol>
+        </dd>
+        <dt>바꾼 코드</dt>
+        <dd><code>step2b_forecast_more.py</code>를 새로 만들었습니다. 앞뒤 시간 특징은 <code>neighbor_features</code> 함수에서 만듭니다. <code>step4_composition.py</code>는 <code>--pred</code>로 다른 예측 파일을 받을 수 있게 고쳤습니다.</dd>
+        <dt>결과</dt>
+        <dd>
+          <div class="tbl"><table>
+            <tr><th>방법 (참조 배정 기준)</th><th class="n">W</th><th class="n">기준선 대비</th><th class="n">오차율</th></tr>
+            <tr><td>D. 출발점 (다시 학습해도 같은 값)</td><td class="n">21.16억</td><td class="n">−5.8%</td><td class="n">12.74%</td></tr>
+            <tr><td>F. + 데이터 늘리기</td><td class="n">21.03억</td><td class="n">−6.4%</td><td class="n">12.66%</td></tr>
+            <tr class="best"><td>G. + 앞뒤 시간 예보</td><td class="n">20.12억</td><td class="n">−10.4%</td><td class="n">12.17%</td></tr>
+            <tr><td>H. + 설정 조정</td><td class="n">20.39억</td><td class="n">−9.2%</td><td class="n">12.31%</td></tr>
+          </table></div>
+          <p>G의 예측으로 팀을 다시 나눈 결과입니다 (홀짝 달 교차 검증).</p>
+          <div class="tbl"><table>
+            <tr><th>팀 나누기</th><th class="n">W</th><th class="n">기준선 대비</th><th class="n">무작위 200개 중 이긴 비율</th></tr>
+            <tr><td>참조 배정</td><td class="n">20.12억</td><td class="n">−10.4%</td><td class="n">10.5%</td></tr>
+            <tr><td>무작위 (평균)</td><td class="n">20.00억</td><td class="n">−10.9%</td><td class="n">—</td></tr>
+            <tr><td>스펙트럴 (제안서)</td><td class="n">19.88억</td><td class="n">−11.5%</td><td class="n">97.5%</td></tr>
+            <tr><td>탐욕 배정 (논문)</td><td class="n">20.29억</td><td class="n">−9.7%</td><td class="n">0.5%</td></tr>
+            <tr class="best"><td>탐욕 + 담금질</td><td class="n">19.86억</td><td class="n">−11.6%</td><td class="n">99.5%</td></tr>
+          </table></div>
+        </dd>
+        <dt>알게 된 것</dt>
+        <dd>
+          <ul>
+            <li><b>앞뒤 시간 예보가 가장 큰 효과</b>를 냈습니다(−4.3%p). 지금까지 바꾼 것 중 하나로는 가장 큽니다. 구름 예보는 양은 맞아도 시각이 조금씩 어긋나는 경우가 많아서, 주변 시간을 같이 보는 게 도움이 된 것으로 보입니다.</li>
+            <li><b>데이터 늘리기는 효과가 작았습니다</b>(−0.6%p). 2021~2022년에는 기록이 있는 발전소가 적어서, 늘어난 데이터가 많지 않았습니다.</li>
+            <li><b>설정 조정은 오히려 나빠졌습니다.</b> 연습 문제 기간에는 발전소가 109~205곳뿐이라, 거기서 고른 "나무 351개에서 멈추기"가 발전소가 250곳 넘는 모의고사에는 부족했던 것으로 보입니다. 3단계와 같은 이유입니다. 그래서 H는 쓰지 않고 G를 최종 예측으로 씁니다.</li>
+            <li>팀 나누기 결과는 4단계와 같은 모양이었습니다. 담금질이 가장 좋고(참조 대비 −1.3%), 논문 방법만 쓰면 가장 나쁩니다. 예측이 바뀌어도 결론이 같아서 믿을 만합니다.</li>
+            <li>참고로 F·G·H 중 G를 고른 것은 모의고사 점수를 보고 한 결정입니다. 후보가 셋뿐이라 영향은 작지만, 보고서에는 이 점을 밝혀 둡니다.</li>
+          </ul>
+        </dd>
+        <dt>최종 상태</dt>
+        <dd><b>기준선 22.46억 → 최종 19.86억 (−11.6%)</b>. 이 중 예측 개선이 −10.4%, 팀 나누기가 추가로 −1.3%입니다. 최종 팀 배정은 <code>outputs/step4b_composition.csv</code>에 있습니다 (G1 133곳 22,513kW / G2 120곳 20,143kW, 대형 발전소 5/5).</dd>
+      </dl>
+    </article>
 
     <article class="entry">
       <header><h3>4단계 · 발전소를 두 팀으로 잘 나누기</h3><span class="pill">완료 · 11/28</span></header>

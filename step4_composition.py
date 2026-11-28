@@ -36,9 +36,13 @@ RNG = np.random.default_rng(0)
 
 
 # ── 데이터 → 오차 행렬 ──────────────────────────────────────────────────
+PRED_FILE = "step2_val_pred_sites.parquet"   # --pred 로 바꿀 수 있다
+TAG = "step4"                                 # --tag 로 바꿀 수 있다 (결과 파일 이름 앞부분)
+
+
 def error_matrix():
     sites = load_sites()
-    pred = pd.read_parquet(f"{OUT}/step2_val_pred_sites.parquet")
+    pred = pd.read_parquet(f"{OUT}/{PRED_FILE}")
     gen = load_generation()
     act = gen[(gen.ts >= VAL_FROM) & (gen.ts <= VAL_TO)][["site_id", "ts", "energy"]]
     d = pred.merge(act, on=["site_id", "ts"], how="left")
@@ -200,17 +204,18 @@ def main() -> None:
     log(f"무작위 200개: 평균 {rnd.mean()/1e8:.3f}억 (최소 {rnd.min()/1e8:.3f}, 최대 {rnd.max()/1e8:.3f})")
 
     tab = pd.DataFrame(rows).set_index("방법")
+    tab.loc[:, "예측파일"] = PRED_FILE
     tab["기준선_대비_감소율_%"] = 100 * (1 - tab.W_검증 / 2245676836.55)
     tab["참조배정_대비_감소율_%"] = 100 * (1 - tab.W_검증 / tab.loc["1. 참조 배정", "W_검증"])
     tab["무작위보다_좋은_비율_%"] = [100 * (rnd > v).mean() for v in tab.W_검증]
     ref_W = tab.loc["1. 참조 배정", "W_검증"]
     tab["줄일수있는몫_중_달성_%"] = 100 * (ref_W - tab.W_검증) / (ref_W - lower)
-    tab.to_csv(f"{OUT}/step4_results.csv")
+    tab.to_csv(f"{OUT}/{TAG}_results.csv")
 
     # ── 최종 구성: 1년 전체로 다시 고른다 (제출용) ──
     xf = search(E, w, cap, hi)
     comp = pd.DataFrame({"site_id": sites.site_id, "group": np.where(xf, "G1", "G2")})
-    comp.to_csv(f"{OUT}/step4_composition.csv", index=False)
+    comp.to_csv(f"{OUT}/{TAG}_composition.csv", index=False)
 
     # ── 최종 구성 들여다보기 ──
     s = sites.assign(g=np.where(xf, "G1", "G2"), ref=np.where(ref, "G1", "G2"))
@@ -229,7 +234,7 @@ def main() -> None:
         "오차 상쇄율 (최종, 1년 전체로 고름)": grp_err / site_err.sum(),
         "최종 구성의 1년 W (고를 때 본 데이터라 낙관적)": grp_err,
     }
-    pd.Series(info).to_csv(f"{OUT}/step4_final_info.csv")
+    pd.Series(info).to_csv(f"{OUT}/{TAG}_final_info.csv")
 
     pd.set_option("display.float_format", lambda v: f"{v:,.3f}")
     print("\n" + tab.to_string())
@@ -239,4 +244,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pred", default=PRED_FILE, help="outputs/ 안의 발전소별 검증 예측 파일")
+    ap.add_argument("--tag", default=TAG, help="결과 파일 이름 앞부분")
+    a = ap.parse_args()
+    PRED_FILE, TAG = a.pred, a.tag
     main()
